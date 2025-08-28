@@ -1,7 +1,8 @@
 import uuid
+from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
 from sqlmodel import col, delete, func, select
 
 from app import crud
@@ -23,6 +24,13 @@ from app.models import (
     UsersPublic,
     UserUpdate,
     UserUpdateMe,
+)
+from app.image_processing import (
+    ImageProcessingError,
+    generate_default_avatar,
+    get_user_initials,
+    resize_image,
+    validate_image,
 )
 from app.utils import generate_new_account_email, send_email
 
@@ -224,3 +232,111 @@ def delete_user(
     session.delete(user)
     session.commit()
     return Message(message="User deleted successfully")
+
+
+@router.post("/me/avatar", response_model=Message)
+def upload_avatar(
+    *,
+    session: SessionDep,
+    current_user: CurrentUser,
+    avatar: UploadFile = File(..., description="Avatar image file")
+) -> Any:
+    """
+    Upload avatar image for current user.
+    """
+    if not avatar.content_type or not avatar.content_type.startswith('image/'):
+        raise HTTPException(
+            status_code=400,
+            detail="File must be an image (JPEG, PNG, or WebP)"
+        )
+    
+    try:
+        # Read uploaded file
+        image_data = avatar.file.read()
+        
+        # Validate image
+        is_valid, error_message = validate_image(image_data)
+        if not is_valid:
+            raise HTTPException(status_code=400, detail=error_message)
+        
+        # Process and resize image
+        processed_data, content_type = resize_image(image_data)
+        
+        # Update user record
+        current_user.avatar_data = processed_data
+        current_user.avatar_content_type = content_type
+        current_user.avatar_updated_at = datetime.utcnow()
+        
+        session.add(current_user)
+        session.commit()
+        
+        return Message(message="Avatar uploaded successfully")
+        
+    except ImageProcessingError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail="Failed to process avatar")
+
+
+@router.get("/{user_id}/avatar")
+def get_user_avatar(
+    user_id: uuid.UUID,
+    session: SessionDep
+) -> Response:
+    """
+    Get user avatar image.
+    """
+    user = session.get(User, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    # If user has uploaded avatar, return it
+    if user.avatar_data and user.avatar_content_type:
+        return Response(
+            content=user.avatar_data,
+            media_type=user.avatar_content_type,
+            headers={
+                "Cache-Control": "public, max-age=3600",
+                "ETag": f'"{user.avatar_updated_at.timestamp() if user.avatar_updated_at else "default"}"',
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "GET, OPTIONS",
+                "Access-Control-Allow-Headers": "*"
+            }
+        )
+    
+    # Generate default avatar
+    try:
+        initials = get_user_initials(user.full_name)
+        avatar_data, content_type = generate_default_avatar(initials)
+        
+        return Response(
+            content=avatar_data,
+            media_type=content_type,
+            headers={
+                "Cache-Control": "public, max-age=86400",  # Cache default avatars longer
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "GET, OPTIONS",
+                "Access-Control-Allow-Headers": "*"
+            }
+        )
+    except ImageProcessingError as e:
+        raise HTTPException(status_code=500, detail="Failed to generate avatar")
+
+
+@router.delete("/me/avatar", response_model=Message)
+def delete_avatar(
+    *, 
+    session: SessionDep, 
+    current_user: CurrentUser
+) -> Any:
+    """
+    Delete current user's avatar.
+    """
+    current_user.avatar_data = None
+    current_user.avatar_content_type = None
+    current_user.avatar_updated_at = None
+    
+    session.add(current_user)
+    session.commit()
+    
+    return Message(message="Avatar deleted successfully")

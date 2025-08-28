@@ -43,6 +43,11 @@ import type {
   UsersUpdateUserResponse,
   UsersDeleteUserData,
   UsersDeleteUserResponse,
+  UsersUploadAvatarData,
+  UsersUploadAvatarResponse,
+  UsersDeleteAvatarResponse,
+  UsersGetUserAvatarData,
+  UsersGetUserAvatarResponse,
   UtilsTestEmailData,
   UtilsTestEmailResponse,
   UtilsHealthCheckResponse,
@@ -501,6 +506,64 @@ export class UsersService {
     return __request(OpenAPI, {
       method: "DELETE",
       url: "/api/v1/users/{user_id}",
+      path: {
+        user_id: data.userId,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Upload Avatar
+   * Upload avatar image for current user.
+   * @param data The data for the request.
+   * @param data.formData
+   * @returns Message Successful Response
+   * @throws ApiError
+   */
+  public static uploadAvatar(
+    data: UsersUploadAvatarData,
+  ): CancelablePromise<UsersUploadAvatarResponse> {
+    return __request(OpenAPI, {
+      method: "POST",
+      url: "/api/v1/users/me/avatar",
+      formData: data.formData,
+      mediaType: "multipart/form-data",
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Delete Avatar
+   * Delete current user's avatar.
+   * @returns Message Successful Response
+   * @throws ApiError
+   */
+  public static deleteAvatar(): CancelablePromise<UsersDeleteAvatarResponse> {
+    return __request(OpenAPI, {
+      method: "DELETE",
+      url: "/api/v1/users/me/avatar",
+    })
+  }
+
+  /**
+   * Get User Avatar
+   * Get user avatar image.
+   * @param data The data for the request.
+   * @param data.userId
+   * @returns unknown Successful Response
+   * @throws ApiError
+   */
+  public static getUserAvatar(
+    data: UsersGetUserAvatarData,
+  ): CancelablePromise<UsersGetUserAvatarResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/v1/users/{user_id}/avatar",
       path: {
         user_id: data.userId,
       },

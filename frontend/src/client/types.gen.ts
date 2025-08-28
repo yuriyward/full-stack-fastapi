@@ -9,6 +9,13 @@ export type Body_login_login_access_token = {
   client_secret?: string | null
 }
 
+export type Body_users_upload_avatar = {
+  /**
+   * Avatar image file
+   */
+  avatar: Blob | File
+}
+
 export type HTTPValidationError = {
   detail?: Array<ValidationError>
 }
@@ -224,6 +231,20 @@ export type UsersDeleteUserData = {
 }
 
 export type UsersDeleteUserResponse = Message
+
+export type UsersUploadAvatarData = {
+  formData: Body_users_upload_avatar
+}
+
+export type UsersUploadAvatarResponse = Message
+
+export type UsersDeleteAvatarResponse = Message
+
+export type UsersGetUserAvatarData = {
+  userId: string
+}
+
+export type UsersGetUserAvatarResponse = unknown
 
 export type UtilsTestEmailData = {
   emailTo: string

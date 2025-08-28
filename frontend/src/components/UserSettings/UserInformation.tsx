@@ -6,6 +6,7 @@ import {
   Heading,
   Input,
   Text,
+  Separator,
 } from "@chakra-ui/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
@@ -21,6 +22,7 @@ import useAuth from "@/hooks/useAuth"
 import useCustomToast from "@/hooks/useCustomToast"
 import { emailPattern, handleError } from "@/utils"
 import { Field } from "../ui/field"
+import AvatarUpload from "./AvatarUpload"
 
 const UserInformation = () => {
   const queryClient = useQueryClient()
@@ -74,6 +76,17 @@ const UserInformation = () => {
       <Container maxW="full">
         <Heading size="sm" py={4}>
           User Information
+        </Heading>
+        
+        {/* Avatar Upload Section */}
+        <Box mb={8}>
+          <AvatarUpload />
+        </Box>
+
+        <Separator mb={6} />
+
+        <Heading size="xs" mb={4} color="gray.600">
+          Personal Details
         </Heading>
         <Box
           w={{ sm: "full", md: "sm" }}

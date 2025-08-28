@@ -5,6 +5,7 @@ import { FiLogOut, FiUser } from "react-icons/fi"
 
 import useAuth from "@/hooks/useAuth"
 import { MenuContent, MenuItem, MenuRoot, MenuTrigger } from "../ui/menu"
+import UserAvatar from "./UserAvatar"
 
 const UserMenu = () => {
   const { user, logout } = useAuth()
@@ -20,7 +21,11 @@ const UserMenu = () => {
         <MenuRoot>
           <MenuTrigger asChild p={2}>
             <Button data-testid="user-menu" variant="solid" maxW="sm" truncate>
-              <FaUserAstronaut fontSize="18" />
+              <UserAvatar 
+                userId={user?.id || ""} 
+                size={20} 
+                name={user?.full_name}
+              />
               <Text>{user?.full_name || "User"}</Text>
             </Button>
           </MenuTrigger>
