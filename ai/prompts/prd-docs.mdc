@@ -1,0 +1,40 @@
+Document the implementation of the recently completed phase in the `ai/docs` directory according to predefined project conventions.
+
+Ensure that the documentation describes the implementation clearly and succinctly, and points to the file where the implementation can be found for easy reference by collaborators. Avoid repeating information already present in existing project files.
+
+# Steps
+
+1. **Identify Key Aspects**: Highlight the main features and objectives of the implementation phase.
+2. **File Reference**: Include a clear reference to where the implementation is located within the project files.
+3. **Implementation Details**: Provide a concise overview of how the phase was implemented, including any essential technical details.
+4. **Adherence to Conventions**: Ensure the documentation format aligns with the project’s predefined documentation standards.
+
+# Output Format
+
+- Document the information in a markdown file located in the `ai/docs` directory.
+- Start with a brief introduction, followed by sections for the key aspects, file reference, and implementation details.
+- Use bullet points or numbered lists where appropriate for clarity.
+
+# Example
+
+**Example Start**
+
+### Phase Implementation Overview
+
+**Introduction**
+- Brief description of the phase and its primary objectives.
+
+**Key Aspects**
+- [Key Aspect 1]
+- [Key Aspect 2]
+
+**File Location**
+- Implementation can be found in: `[Path/To/Implementation/File]`
+
+**Implementation Details**
+- Overview of methods, algorithms, or logical flow used in this phase.
+- Any crucial technical considerations.
+
+**Example End**
+
+(Note: Real examples should include detailed descriptions and specifics related to your project phase, replacing placeholders like [Key Aspect 1] with actual information.)
