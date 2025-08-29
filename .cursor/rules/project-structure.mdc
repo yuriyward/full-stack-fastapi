@@ -1,0 +1,35 @@
+---
+alwaysApply: true
+---
+# Project Structure Guide
+
+This repository contains a FastAPI backend and a React (Vite) frontend.
+
+- Backend entry: [`backend/app/main.py`](mdc:backend/app/main.py)
+- API router: [`backend/app/api/main.py`](mdc:backend/app/api/main.py)
+- API deps (DB, auth): [`backend/app/api/deps.py`](mdc:backend/app/api/deps.py)
+- Models and schemas: [`backend/app/models.py`](mdc:backend/app/models.py)
+- CRUD helpers: [`backend/app/crud.py`](mdc:backend/app/crud.py)
+- Config: [`backend/app/core/config.py`](mdc:backend/app/core/config.py)
+- Security/JWT: [`backend/app/core/security.py`](mdc:backend/app/core/security.py)
+- DB engine/init: [`backend/app/core/db.py`](mdc:backend/app/core/db.py)
+- Routes (users, items, etc.): [`backend/app/api/routes`](mdc:backend/app/api/routes)
+- Alembic migrations: [`backend/app/alembic/versions`](mdc:backend/app/alembic/versions)
+- Email templates: [`backend/app/email-templates`](mdc:backend/app/email-templates)
+- Image processing (avatars): [`backend/app/image_processing.py`](mdc:backend/app/image_processing.py)
+
+Frontend (Vite + React) key paths:
+
+- Entry: [`frontend/src/main.tsx`](mdc:frontend/src/main.tsx)
+- Routes and layout: [`frontend/src/routes`](mdc:frontend/src/routes)
+- Components: [`frontend/src/components`](mdc:frontend/src/components)
+- Auth hook: [`frontend/src/hooks/useAuth.ts`](mdc:frontend/src/hooks/useAuth.ts)
+- API client (generated): [`frontend/src/client`](mdc:frontend/src/client)
+- OpenAPI schema/config: [`frontend/openapi.json`](mdc:frontend/openapi.json), [`frontend/openapi-ts.config.ts`](mdc:frontend/openapi-ts.config.ts)
+
+Scripts:
+
+- Backend scripts: [`backend/scripts`](mdc:backend/scripts)
+- Root scripts (build/test/generate): [`scripts`](mdc:scripts)
+
+Docker and compose files are at the repo root. The `.env` for backend settings lives one level above `backend/` per config.

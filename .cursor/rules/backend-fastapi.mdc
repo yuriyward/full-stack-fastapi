@@ -1,0 +1,31 @@
+---
+globs: backend/**/*.py
+description: FastAPI backend conventions and navigation
+---
+# Backend Conventions (FastAPI + SQLModel)
+
+- App factory is in [`backend/app/main.py`](mdc:backend/app/main.py). The API router from [`backend/app/api/main.py`](mdc:backend/app/api/main.py) is mounted at `settings.API_V1_STR`.
+- Prefer dependency injection via functions in [`backend/app/api/deps.py`](mdc:backend/app/api/deps.py): `get_db`, `get_current_user`, and `get_current_active_superuser`.
+- Use `sqlmodel.Session` from [`backend/app/core/db.py`](mdc:backend/app/core/db.py) and the shared `engine`.
+- Models and Pydantic schemas live together in [`backend/app/models.py`](mdc:backend/app/models.py). Database tables use `table=True` models; API I/O uses non-table models.
+- Authentication uses JWT (HS256) from [`backend/app/core/security.py`](mdc:backend/app/core/security.py); tokens are created with `create_access_token` and validated in `deps.get_current_user`.
+- CRUD helpers are in [`backend/app/crud.py`](mdc:backend/app/crud.py). Prefer using these from route handlers.
+- Configuration comes from [`backend/app/core/config.py`](mdc:backend/app/core/config.py). The `.env` file path is one level above `backend/`.
+- CORS origins are unified via `settings.all_cors_origins`. The frontend host is always included.
+
+Routing patterns:
+
+- Group endpoints by resource in [`backend/app/api/routes`](mdc:backend/app/api/routes). Example: users in [`users.py`](mdc:backend/app/api/routes/users.py).
+- Use `APIRouter(prefix="/resource", tags=["resource"])` and include the router from `api/main.py`.
+- Response models are declared via `response_model=...` using the corresponding `Public` schema.
+
+Database patterns:
+
+- Prefer `session.get(Model, id)` for primary key lookups; use `select(...)` for queries.
+- Mutations: update models with `sqlmodel_update` and call `session.add(...)`, `session.commit()`, `session.refresh(...)`.
+- Enforce uniqueness and conflicts at the application layer (e.g., email) before writes and raise `HTTPException` with a proper status code.
+
+User avatars:
+
+- Avatar endpoints live in [`backend/app/api/routes/users.py`](mdc:backend/app/api/routes/users.py) and processing helpers in [`backend/app/image_processing.py`](mdc:backend/app/image_processing.py).
+- Always validate content type and image constraints with `validate_image`. Use `resize_image` before storing to `User.avatar_data` and set `avatar_content_type` and `avatar_updated_at`.

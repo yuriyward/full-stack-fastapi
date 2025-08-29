@@ -1,0 +1,29 @@
+---
+description: User profile avatar feature documentation and navigation
+---
+# User Avatar Feature
+
+Backend endpoints (see [`backend/app/api/routes/users.py`](mdc:backend/app/api/routes/users.py)):
+
+- `POST /api/v1/users/me/avatar` — Upload an image file.
+  - Validates `content-type` starts with `image/`.
+  - Calls [`validate_image`](mdc:backend/app/image_processing.py) and [`resize_image`](mdc:backend/app/image_processing.py).
+  - Stores bytes in `User.avatar_data`, sets `avatar_content_type` and `avatar_updated_at`.
+
+- `GET /api/v1/users/{user_id}/avatar` — Fetch avatar image.
+  - Returns stored avatar with cache headers if present.
+  - Otherwise generates default via [`generate_default_avatar`](mdc:backend/app/image_processing.py) using initials from [`get_user_initials`](mdc:backend/app/image_processing.py).
+
+- `DELETE /api/v1/users/me/avatar` — Remove current user's avatar.
+
+Models (see [`backend/app/models.py`](mdc:backend/app/models.py)):
+
+- `UserBaseWithAvatar` adds `avatar_data: bytes|None`, `avatar_content_type: str|None`, `avatar_updated_at: datetime|None`.
+
+Frontend integration:
+
+- Components under [`frontend/src/components/UserSettings`](mdc:frontend/src/components/UserSettings) interact with these endpoints.
+
+Notes:
+
+- Image operations use Pillow; allowed formats: JPEG, PNG, WebP; size constraints enforced in `validate_image`.

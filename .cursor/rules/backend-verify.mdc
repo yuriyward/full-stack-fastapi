@@ -1,0 +1,20 @@
+---
+globs: backend/**/*
+description: Run backend lint and tests after edits
+---
+# Backend: Lint & Tests After Changes
+
+After making backend edits, verify locally:
+
+```bash
+cd backend && bash scripts/lint.sh && bash scripts/test.sh | cat
+```
+
+Notes:
+- `lint.sh` runs `mypy`, `ruff check`, and `ruff format --check` on `app/`.
+- `test.sh` runs pytest with coverage and generates an HTML report.
+- For Docker workflow, use the root script:
+
+```bash
+bash scripts/test.sh | cat
+```

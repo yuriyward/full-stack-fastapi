@@ -1,0 +1,10 @@
+---
+description: OpenAPI client generation workflow
+---
+# OpenAPI Client Generation
+
+- Source OpenAPI schema is in [`frontend/openapi.json`](mdc:frontend/openapi.json).
+- Generation config is in [`frontend/openapi-ts.config.ts`](mdc:frontend/openapi-ts.config.ts).
+- Generated client output lives under [`frontend/src/client`](mdc:frontend/src/client): `schemas.gen.ts`, `sdk.gen.ts`, `types.gen.ts`.
+- Use root script [`scripts/generate-client.sh`](mdc:scripts/generate-client.sh) to regenerate the client.
+- Ensure backend is running and exposes OpenAPI at `${API_V1_STR}/openapi.json` if regenerating from live backend.

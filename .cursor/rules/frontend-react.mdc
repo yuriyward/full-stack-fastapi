@@ -1,0 +1,26 @@
+---
+globs: frontend/**/*.{ts,tsx}
+description: Frontend React/Vite conventions and navigation
+---
+# Frontend Conventions (React + Vite + TanStack Router)
+
+- Entry file: [`frontend/src/main.tsx`](mdc:frontend/src/main.tsx). Theme and providers are wired here.
+- Routing: files in [`frontend/src/routes`](mdc:frontend/src/routes). Root route is [`__root.tsx`](mdc:frontend/src/routes/__root.tsx); layout in [`_layout`](mdc:frontend/src/routes/_layout).
+- Components: [`frontend/src/components`](mdc:frontend/src/components) organized by feature (e.g., `UserSettings`).
+- Hooks: Auth and toasts in [`frontend/src/hooks`](mdc:frontend/src/hooks).
+- UI primitives: [`frontend/src/components/ui`](mdc:frontend/src/components/ui) with reusable components.
+- Theme: [`frontend/src/theme.tsx`](mdc:frontend/src/theme.tsx) and styles like [`theme/button.recipe.ts`](mdc:frontend/src/theme/button.recipe.ts).
+
+API client:
+
+- Generated SDK in [`frontend/src/client`](mdc:frontend/src/client): `schemas.gen.ts`, `sdk.gen.ts`, and `types.gen.ts`.
+- Import API functions from this SDK rather than hand-writing fetch calls.
+
+Auth flow:
+
+- Use `useAuth` from [`frontend/src/hooks/useAuth.ts`](mdc:frontend/src/hooks/useAuth.ts) to read and mutate auth state.
+- Login, signup, reset flows are in [`frontend/src/routes/login.tsx`](mdc:frontend/src/routes/login.tsx), [`signup.tsx`](mdc:frontend/src/routes/signup.tsx), and related screens.
+
+User avatars:
+
+- Upload/delete avatar via user settings components in [`frontend/src/components/UserSettings`](mdc:frontend/src/components/UserSettings). The backend avatar endpoints are under `/api/v1/users`.

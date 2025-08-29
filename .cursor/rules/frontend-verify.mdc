@@ -1,0 +1,17 @@
+---
+globs: frontend/**/*
+description: Run frontend lint and tests after edits
+---
+# Frontend: Lint & Tests After Changes
+
+After making frontend edits, verify locally:
+
+```bash
+cd frontend && npm run lint --silent | cat
+```
+
+If you want to run E2E tests (Playwright) in CI-like mode, add a command/script. This repo doesn't ship a direct script, but Playwright is installed. Example:
+
+```bash
+cd frontend && npx --yes playwright test --reporter=list | cat
+```
